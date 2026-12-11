@@ -1,0 +1,22 @@
+name: Test write access
+
+on:
+  push:
+    paths: ['.github/workflows/write-test.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write and push a file
+        run: |
+          git config user.name 'AeroPocket Bot'
+          git config user.email 'bot@users.noreply.github.com'
+          echo "write ok $(date -u)" > actions-write-test.txt
+          git add actions-write-test.txt
+          git commit -m 'Actions write test'
+          git push
